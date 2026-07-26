@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador Web - Contacto y Feedback</title>
+    <!-- Bootstrap 5 CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Estilos personalizados para accesibilidad -->
+    <style>
+        :focus-visible {
+            outline: 3px solid #0d6efd !important;
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+<body class="bg-light text-dark">
+
+    <!-- Navegación idéntica con indicador activo en Contacto -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top" aria-label="Navegación principal">
+            <div class="container">
+                <a class="navbar-brand fw-bold" href="index.html">🌐 WebSimulator</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Abrir menú de navegación">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html">Inicio y Solicitud</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="paso3-servidor.html">Servidor y Renderizado</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="contacto.html">Contacto y Feedback</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container my-5">
+        <!-- Hero Encabezado de la página -->
+        <section class="text-center py-4 bg-white rounded shadow-sm mb-5 p-4">
+            <h1 class="display-5 fw-bold text-primary mb-3">Paso 5: Ejemplo Práctico y Feedback</h1>
+            <p class="lead text-muted max-w-75 mx-auto">
+                Demostración de interactividad cliente/servidor mediante un formulario accesible y un ejemplo visual del resultado del renderizado.
+            </p>
+            <span class="badge bg-success fs-6 px-3 py-2 mt-2">Paso 5 de 5 Completado</span>
+        </section>
+
+        <div class="row g-4">
+            <!-- Columna Izquierda: Ejemplo de Contenido Renderizado -->
+            <div class="col-lg-6">
+                <article class="card h-100 shadow-sm border-0">
+                    <div class="card-body p-4 d-flex flex-column">
+                        <h2 class="h4 card-title text-dark mb-3">Vista de Elementos Renderizados</h2>
+                        <p class="card-text text-secondary">
+                            Cuando el navegador procesa la respuesta HTTP, convierte la estructura de etiquetas en componentes visuales interactivos como este panel:
+                        </p>
+
+                        <!-- Tabla Resumen con estilos de Bootstrap -->
+                        <div class="table-responsive my-3">
+                            <table class="table table-hover table-bordered align-middle mb-0">
+                                <thead class="table-dark">
+                                    <tr>
+                                        <th scope="col">Fase</th>
+                                        <th scope="col">Tiempo Estimado</th>
+                                        <th scope="col">Estado</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Búsqueda DNS</td>
+                                        <td>20 - 120 ms</td>
+                                        <td><span class="badge bg-success">Completado</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Conexión TCP/TLS</td>
+                                        <td>50 - 150 ms</td>
+                                        <td><span class="badge bg-success">Completado</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Renderizado DOM</td>
+                                        <td>100 - 300 ms</td>
+                                        <td><span class="badge bg-primary">En Pantalla</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="alert alert-warning border-0 shadow-sm mt-auto mb-0" role="alert">
+                            <strong>📌 Nota de Usabilidad:</strong> Asegurar tiempos de respuesta menores a 1 segundo evita la deserción de usuarios en sitios web.
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Columna Derecha: Formulario con estilos Bootstrap y Accesibilidad -->
+            <div class="col-lg-6">
+                <article class="card h-100 shadow-sm border-0">
+                    <div class="card-body p-4">
+                        <h2 class="h4 card-title text-dark mb-3">Formulario de Contacto / Consultas</h2>
+                        <p class="text-muted small mb-4">Envía una solicitud simulada (petición POST) para probar la entrada de datos en el cliente.</p>
+
+                        <form action="#" method="post" aria-label="Formulario de contacto y evaluación del simulador">
+                            <div class="mb-3">
+                                <label for="nombreUsuario" class="form-label fw-semibold">Nombre Completo <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="nombreUsuario" name="nombreUsuario" placeholder="Ej. Ana Martínez" required aria-required="true">
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="correoUsuario" class="form-label fw-semibold">Correo Electrónico <span class="text-danger">*</span></label>
+                                <input type="email" class="form-control" id="correoUsuario" name="correoUsuario" placeholder="nombre@ejemplo.com" required aria-required="true">
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="motivoConsulta" class="form-label fw-semibold">Motivo de la Consulta</label>
+                                <select class="form-select" id="motivoConsulta" name="motivoConsulta" aria-label="Seleccione el motivo de la consulta">
+                                    <option selected value="duda">Duda sobre el simulador</option>
+                                    <option value="sugerencia">Sugerencia de usabilidad</option>
+                                    <option value="reporte">Reportar un error técnico</option>
+                                </select>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="mensajeUsuario" class="form-label fw-semibold">Comentario o Mensaje <span class="text-danger">*</span></label>
+                                <textarea class="form-control" id="mensajeUsuario" name="mensajeUsuario" rows="3" placeholder="Escribe tu mensaje aquí..." required aria-required="true"></textarea>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary w-100 py-2 fw-bold shadow-sm">
+                                Enviar Solicitud (POST)
+                            </button>
+                        </form>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white text-center py-4 mt-5">
+        <div class="container">
+            <p class="mb-0">&copy; 2026 Simulador Educativo Web - Proyecto Práctico</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

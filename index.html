@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador Web - Inicio y Solicitud</title>
+    <!-- Bootstrap 5 CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Estilos personalizados para accesibilidad y detalle -->
+    <style>
+        :focus-visible {
+            outline: 3px solid #0d6efd !important;
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+<body class="bg-light text-dark">
+
+    <!-- Navegación con etiquetas semánticas y ARIA -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top" aria-label="Navegación principal">
+            <div class="container">
+                <a class="navbar-brand fw-bold" href="index.html">🌐 WebSimulator</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Abrir menú de navegación">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="index.html">Inicio y Solicitud</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="secciones.html">Servidor y Renderizado</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="contacto.html">Contacto y Feedback</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Encabezado Principal / Hero -->
+    <main class="container my-5">
+        <section class="text-center py-4 bg-white rounded shadow-sm mb-5 p-4">
+            <h1 class="display-5 fw-bold text-primary mb-3">Simulador Educativo del Funcionamiento de la Web</h1>
+            <p class="lead text-muted max-w-75 mx-auto">
+                Aprende paso a paso qué sucede en milisegundos desde que presionas Enter hasta que ves una página web en pantalla.
+            </p>
+            <span class="badge bg-primary fs-6 px-3 py-2 mt-2">Paso 1 de 5</span>
+        </section>
+
+        <!-- Sección de Pasos en Cards de Bootstrap -->
+        <div class="row g-4">
+            <!-- Paso 1 -->
+            <div class="col-lg-6">
+                <article class="card h-100 shadow-sm border-0">
+                    <div class="card-body p-4 d-flex flex-column">
+                        <div class="d-flex align-items-center mb-3">
+                            <span class="badge bg-secondary me-2 fs-6">Paso 1</span>
+                            <h2 class="h4 card-title mb-0 text-dark">1. Ingreso de URL y Búsqueda DNS</h2>
+                        </div>
+                        <p class="card-text text-secondary">
+                            Cuando ingresas <code>https://www.ejemplo.com</code>, el navegador descifra el protocolo, busca la dirección IP asociada mediante DNS (Sistema de Nombres de Dominio) y prepara la conexión TCP/TLS.
+                        </p>
+                        <figure class="figure border p-2 rounded bg-light text-center mt-auto">
+                            <img src="img/diagrama-http..png" class="figure-img img-fluid rounded" alt="Diagrama descriptivo de la búsqueda de IP mediante servidor DNS para una URL">
+                            <figcaption class="figure-caption text-center">Figura 1: Desglose de una URL y búsqueda DNS.</figcaption>
+                        </figure>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Paso 2 -->
+            <div class="col-lg-6">
+                <article class="card h-100 shadow-sm border-0">
+                    <div class="card-body p-4 d-flex flex-column">
+                        <div class="d-flex align-items-center mb-3">
+                            <span class="badge bg-secondary me-2 fs-6">Paso 2</span>
+                            <h2 class="h4 card-title mb-0 text-dark">2. Generación de la Solicitud HTTP</h2>
+                        </div>
+                        <p class="card-text text-secondary">
+                            Una vez obtenida la IP, el cliente (navegador) envía un mensaje estructurado llamado Petición HTTP/HTTPS (métodos GET, POST, etc.) con encabezados (<em>headers</em>) que indican el idioma, formato esperado y cookies.
+                        </p>
+                        
+                        <div class="alert alert-info border-0 shadow-sm my-3 role="alert">
+                            <strong>💡 Tip de Usabilidad:</strong> Las conexiones bajo HTTPS cifran los datos mediante certificados SSL/TLS para mayor seguridad.
+                        </div>
+
+                        <div class="mt-auto pt-3">
+                            <!-- Botón disparador del Modal -->
+                            <button type="button" class="btn btn-outline-primary w-100 fw-semibold" data-bs-toggle="modal" data-bs-target="#modalHeader">
+                                Ver Encabezado HTTP de Ejemplo
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <!-- Componente Modal de Bootstrap -->
+    <div class="modal fade" id="modalHeader" tabindex="-1" aria-labelledby="modalHeaderLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-dark text-white">
+                    <h2 class="modal-title fs-5" id="modalHeaderLabel">Ejemplo de Cabecera HTTP GET</h2>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar modal"></button>
+                </div>
+                <div class="modal-body bg-light">
+                    <pre class="bg-dark text-success p-3 rounded mb-0"><code>GET /index.html HTTP/1.1
+Host: www.ejemplo.com
+User-Agent: Mozilla/5.0
+Accept: text/html</code></pre>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pie de página semántico -->
+    <footer class="bg-dark text-white text-center py-4 mt-5">
+        <div class="container">
+            <p class="mb-0">&copy; 2026 Simulador Educativo Web - Proyecto Práctico</p>
+        </div>
+    </footer>
+
+    <!-- JS de Bootstrap -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
